@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makeup Studio | Timeless Bridal Makeup Studio in Hyderabad</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF8F5',
+            blush: '#F4C2C2',
+            champagne: '#D4AF7F',
+            rose: '#9E5364',
+            roseDark: '#824050',
+            charcoal: '#3E2E32',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '0.2em',
+            widestPlus: '0.28em',
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(158, 83, 100, 0.08)',
+            card: '0 10px 30px -10px rgba(158, 83, 100, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Editorial Base Styling */
+    body {
+      background-color: #FFF8F5;
+      color: #4A373B;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Smooth Page Transition */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .page-view.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hairline Champagne Divider */
+    .hairline-gold {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF7F, transparent);
+    }
+
+    /* Subtle Image Zoom on Hover */
+    .editorial-img-wrap {
+      overflow: hidden;
+    }
+    .editorial-img-wrap img {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-img-wrap:hover img {
+      transform: scale(1.045);
+    }
+
+    /* Navigation Link Underline Animation */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background-color: #D4AF7F;
+      transition: width 0.35s ease, left 0.35s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+      left: 0;
+    }
+    .nav-link.active {
+      color: #9E5364;
+      font-weight: 500;
+    }
+
+    /* Masonry Columns for Portfolio */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.75rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Soft Map Filter to harmonize embedded map with Cream & Champagne aesthetic */
+    .editorial-map {
+      filter: sepia(22%) saturate(75%) brightness(102%) contrast(92%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF7F;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-[#4A373B] selection:bg-blush/50 selection:text-rose">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY MINIMAL EDITORIAL NAVIGATION BAR                               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-champagne/40 transition-all">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex items-center justify-between h-20 sm:h-24">
+
+        <!-- Left: Studio Monogram & Wordmark -->
+        <button
+          onclick="navigateTo('home')"
+          class="flex items-center gap-3.5 text-left group focus:outline-none"
+          aria-label="Makeup Studio Home"
+        >
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-champagne flex items-center justify-center bg-blush/15 group-hover:bg-blush/30 transition-colors">
+            <span class="font-serif text-xl sm:text-2xl text-rose italic tracking-tight">M</span>
+          </div>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl tracking-[0.14em] text-rose uppercase leading-none">
+              Makeup Studio
+            </span>
+            <span class="block text-[9px] sm:text-[10px] tracking-[0.28em] text-[#7A6166] uppercase mt-1">
+              Bridal Atelier • Hyderabad
+            </span>
+          </div>
+        </button>
+
+        <!-- Center: 5-Page Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-9 text-xs tracking-[0.2em] uppercase text-[#5C454A]" aria-label="Main Navigation">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link active hover:text-rose transition-colors">
+            Home
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link hover:text-rose transition-colors">
+            About Us
+          </button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link hover:text-rose transition-colors">
+            Services
+          </button>
+          <button onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-link hover:text-rose transition-colors">
+            Portfolio
+          </button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link hover:text-rose transition-colors">
+            Contact
+          </button>
+        </nav>
+
+        <!-- Right: Direct WhatsApp & Studio Inquiry Link + Mobile Trigger -->
+        <div class="flex items-center gap-3 sm:gap-5">
+          <a
+            href="https://wa.me/910000000000?text=Hello%20Makeup%20Studio%2C%20I%20would%20love%20to%20inquire%20about%20bridal%20makeup%20services%20in%20Hyderabad."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-champagne text-rose text-[11px] tracking-[0.2em] uppercase hover:bg-rose hover:text-cream hover:border-rose transition-all duration-300"
+          >
+            <!-- Subtle WhatsApp / Sparkle Icon -->
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobileMenuBtn"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-xl border border-champagne/60 text-rose hover:bg-blush/20 transition-colors"
+            aria-label="Toggle Menu"
+          >
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cream border-t border-champagne/40 px-6 py-7 space-y-4 shadow-soft">
+      <div class="flex flex-col space-y-3.5 text-center text-xs tracking-[0.22em] uppercase text-[#5C454A]">
+        <button onclick="navigateTo('home'); toggleMobileMenu(false)" data-nav="home" class="nav-link py-2">Home</button>
+        <button onclick="navigateTo('about'); toggleMobileMenu(false)" data-nav="about" class="nav-link py-2">About Us</button>
+        <button onclick="navigateTo('services'); toggleMobileMenu(false)" data-nav="services" class="nav-link py-2">Services</button>
+        <button onclick="navigateTo('portfolio'); toggleMobileMenu(false)" data-nav="portfolio" class="nav-link py-2">Portfolio</button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu(false)" data-nav="contact" class="nav-link py-2">Contact</button>
+      </div>
+      <div class="pt-3 border-t border-champagne/30 flex justify-center">
+        <a
+          href="https://wa.me/910000000000?text=Hello%20Makeup%20Studio%2C%20I%20would%20love%20to%20inquire%20about%20bridal%20makeup%20services."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 w-full max-w-xs py-3 rounded-full bg-rose text-cream text-xs tracking-[0.2em] uppercase"
+        >
+          <span>Inquire on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA (5 SEAMLESS EDITORIAL PAGES)                        -->
+  <!-- ===================================================================== -->
+  <main id="app-main" class="min-h-[75vh]">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: HOME PAGE                                                   -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="page-view active visible">
+
+      <!-- 1.1 Full-Screen Editorial Hero Banner -->
+      <div class="relative min-h-[88vh] flex items-center overflow-hidden bg-blush/20 border-b border-champagne/40">
+        <!-- Editorial Background Image with Soft Vignette -->
+        <div class="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=2000&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/F4C2C2/9E5364?text=Makeup+Studio+Hyderabad';"
+            alt="Editorial Indian Bridal Portrait at Makeup Studio Hyderabad"
+            class="w-full h-full object-cover object-center scale-[1.01]"
+          />
+          <!-- Soft Cream & Blush Editorial Overlay for high legibility -->
+          <div class="absolute inset-0 bg-gradient-to-r from-cream/95 via-cream/80 to-cream/25 sm:to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-cream/30"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 w-full">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-3 mb-6">
+              <span class="w-8 h-[1px] bg-champagne"></span>
+              <span class="text-[11px] tracking-[0.28em] uppercase text-rose font-medium">
+                Jubilee Hills • Hyderabad
+              </span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[68px] text-rose font-normal leading-[1.08] tracking-tight mb-6">
+              Timeless Bridal Artistry <span class="italic font-normal">in Hyderabad</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#594247] font-light leading-relaxed max-w-xl mb-10">
+              Bespoke, luminous skin-first makeup and heritage hair artistry crafted for modern South Indian Muhurthams, royal Nizami celebrations, and intimate couture soirées.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <button
+                onclick="navigateTo('portfolio')"
+                class="px-8 py-4 rounded-full bg-rose text-cream text-xs tracking-[0.22em] uppercase hover:bg-roseDark transition-all duration-300 shadow-card"
+              >
+                Explore Bridal Portfolio
+              </button>
+              <button
+                onclick="navigateTo('services')"
+                class="px-7 py-4 rounded-full border border-champagne bg-cream/70 backdrop-blur-sm text-rose text-xs tracking-[0.22em] uppercase hover:bg-blush/30 transition-all duration-300"
+              >
+                Our Services
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 Brief Editorial Welcome Note -->
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 py-24 sm:py-28 text-center">
+        <div class="flex justify-center mb-6">
+          <svg class="w-7 h-7 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+        </div>
+
+        <p class="text-[11px] tracking-[0.28em] uppercase text-champagne mb-4">
+          The Atelier Philosophy
+        </p>
+
+        <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal leading-snug mb-7">
+          “True bridal luxury never masks your radiance; it unveils the quiet poetry of who you are.”
+        </h2>
+
+        <p class="text-sm sm:text-base text-[#5C454A] font-light leading-[1.9] max-w-2xl mx-auto mb-9">
+          Nestled in the serene avenues of Jubilee Hills, Makeup Studio is a sanctuary dedicated to unhurried, bespoke bridal preparation. Blending whisper-light luxury formulations with reverence for Deccani heritage and temple gold traditions, every look is designed to remain luminous from sacred dawn rituals to candlelit receptions.
+        </p>
+
+        <button
+          onclick="navigateTo('about')"
+          class="inline-flex items-center gap-2.5 text-xs tracking-[0.22em] uppercase text-rose border-b border-champagne pb-1.5 hover:text-roseDark transition-colors"
+        >
+          <span>Discover Our Story</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <div class="hairline-gold max-w-6xl mx-auto"></div>
+
+      <!-- 1.3 Three-Card Preview of Core Services -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-24">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-3">
+            Curated Offerings
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal">
+            Signature Bridal Experiences
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div
+            onclick="navigateTo('services')"
+            class="group cursor-pointer bg-cream rounded-2xl border border-champagne/60 p-6 sm:p-7 hover:bg-blush/15 hover:-translate-y-1 transition-all duration-500 shadow-card"
+          >
+            <div class="editorial-img-wrap rounded-xl aspect-[4/5] mb-6 border border-champagne/30 bg-blush/20">
+              <img
+                src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x750/F4C2C2/9E5364?text=Muhurtham+Bridal';"
+                alt="Muhurtham & Wedding Bridal Artistry"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-champagne block mb-2">
+              01 • Sacred Rituals
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-rose mb-3 group-hover:text-roseDark transition-colors">
+              Muhurtham &amp; Wedding
+            </h3>
+            <p class="text-xs sm:text-sm text-[#5C454A] font-light leading-relaxed mb-5">
+              Humidity-resilient, skin-like luminescence paired with classical Kanjeevaram draping and temple floral jadai styling.
+            </p>
+            <span class="text-[11px] tracking-[0.2em] uppercase text-rose inline-flex items-center gap-2">
+              View Details <span class="text-champagne">&rarr;</span>
+            </span>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            onclick="navigateTo('services')"
+            class="group cursor-pointer bg-cream rounded-2xl border border-champagne/60 p-6 sm:p-7 hover:bg-blush/15 hover:-translate-y-1 transition-all duration-500 shadow-card"
+          >
+            <div class="editorial-img-wrap rounded-xl aspect-[4/5] mb-6 border border-champagne/30 bg-blush/20">
+              <img
+                src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x750/F4C2C2/9E5364?text=Reception+Glam';"
+                alt="Reception & Evening Glam"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-champagne block mb-2">
+              02 • Evening Couture
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-rose mb-3 group-hover:text-roseDark transition-colors">
+              Reception &amp; Evening Glam
+            </h3>
+            <p class="text-xs sm:text-sm text-[#5C454A] font-light leading-relaxed mb-5">
+              Soft-sculpted editorial radiance, diffused kohl eyes, and graceful Khada Dupatta or couture gown styling for grand evenings.
+            </p>
+            <span class="text-[11px] tracking-[0.2em] uppercase text-rose inline-flex items-center gap-2">
+              View Details <span class="text-champagne">&rarr;</span>
+            </span>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            onclick="navigateTo('services')"
+            class="group cursor-pointer bg-cream rounded-2xl border border-champagne/60 p-6 sm:p-7 hover:bg-blush/15 hover:-translate-y-1 transition-all duration-500 shadow-card"
+          >
+            <div class="editorial-img-wrap rounded-xl aspect-[4/5] mb-6 border border-champagne/30 bg-blush/20">
+              <img
+                src="https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x750/F4C2C2/9E5364?text=Pre-Wedding+Sangeet';"
+                alt="Pre-Wedding & Sangeet Styling"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-champagne block mb-2">
+              03 • Intimate Festivities
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-rose mb-3 group-hover:text-roseDark transition-colors">
+              Pre-Wedding &amp; Sangeet
+            </h3>
+            <p class="text-xs sm:text-sm text-[#5C454A] font-light leading-relaxed mb-5">
+              Effortless, camera-ready warmth for Haldi, Mehendi, Pelli Kuthuru, and Sangeet celebrations with romantic waves or braids.
+            </p>
+            <span class="text-[11px] tracking-[0.2em] uppercase text-rose inline-flex items-center gap-2">
+              View Details <span class="text-champagne">&rarr;</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.4 Curated Horizontal Strip of Featured Bridal Looks -->
+      <div class="bg-blush/20 border-y border-champagne/40 py-24">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-2">
+                Real Brides of Hyderabad
+              </span>
+              <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal">
+                Featured Bridal Chronicles
+              </h2>
+            </div>
+            <button
+              onclick="navigateTo('portfolio')"
+              class="self-start sm:self-auto px-6 py-3 rounded-full border border-champagne bg-cream text-rose text-[11px] tracking-[0.22em] uppercase hover:bg-rose hover:text-cream hover:border-rose transition-all"
+            >
+              View Full Gallery
+            </button>
+          </div>
+
+          <!-- Horizontal Curated Strip (Responsive Grid / Scrollable Strip on Mobile) -->
+          <div class="flex lg:grid lg:grid-cols-4 gap-6 overflow-x-auto pb-4 lg:pb-0 snap-x">
+            <!-- Featured Look 1 -->
+            <div
+              onclick="openLightboxById(0)"
+              class="min-w-[260px] sm:min-w-[300px] lg:min-w-0 snap-start cursor-pointer group"
+            >
+              <div class="editorial-img-wrap rounded-2xl aspect-[3/4] border border-champagne/60 bg-cream mb-3.5 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4C2C2/9E5364?text=Falaknuma+Bride';"
+                  alt="Ananya — Falaknuma Palace Muhurtham"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-rose/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              </div>
+              <p class="font-serif text-xl text-rose">Ananya • Muhurtham</p>
+              <p class="text-[11px] tracking-[0.18em] uppercase text-[#7A6166]">Falaknuma Palace</p>
+            </div>
+
+            <!-- Featured Look 2 -->
+            <div
+              onclick="openLightboxById(1)"
+              class="min-w-[260px] sm:min-w-[300px] lg:min-w-0 snap-start cursor-pointer group"
+            >
+              <div class="editorial-img-wrap rounded-2xl aspect-[3/4] border border-champagne/60 bg-cream mb-3.5 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4C2C2/9E5364?text=Nizami+Reception';"
+                  alt="Zoya — Nizami Khada Dupatta Reception"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-rose/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              </div>
+              <p class="font-serif text-xl text-rose">Zoya • Nizami Reception</p>
+              <p class="text-[11px] tracking-[0.18em] uppercase text-[#7A6166]">Chowmahalla Soirée</p>
+            </div>
+
+            <!-- Featured Look 3 -->
+            <div
+              onclick="openLightboxById(2)"
+              class="min-w-[260px] sm:min-w-[300px] lg:min-w-0 snap-start cursor-pointer group"
+            >
+              <div class="editorial-img-wrap rounded-2xl aspect-[3/4] border border-champagne/60 bg-cream mb-3.5 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4C2C2/9E5364?text=Kanjeevaram+Bride';"
+                  alt="Kavya — Traditional Telugu Bride"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-rose/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              </div>
+              <p class="font-serif text-xl text-rose">Kavya • Pelli Kuthuru</p>
+              <p class="text-[11px] tracking-[0.18em] uppercase text-[#7A6166]">Jubilee Hills</p>
+            </div>
+
+            <!-- Featured Look 4 -->
+            <div
+              onclick="openLightboxById(3)"
+              class="min-w-[260px] sm:min-w-[300px] lg:min-w-0 snap-start cursor-pointer group"
+            >
+              <div class="editorial-img-wrap rounded-2xl aspect-[3/4] border border-champagne/60 bg-cream mb-3.5 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4C2C2/9E5364?text=Pastel+Engagement';"
+                  alt="Rhea — Rose Quartz Engagement"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-rose/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              </div>
+              <p class="font-serif text-xl text-rose">Rhea • Pastel Engagement</p>
+              <p class="text-[11px] tracking-[0.18em] uppercase text-[#7A6166]">Banjara Hills</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: ABOUT US PAGE                                               -->
+    <!-- =================================================================== -->
+    <section id="page-about" class="page-view">
+
+      <!-- Page Header -->
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-14 text-center">
+        <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-3">
+          Heritage &amp; Artistry
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl text-rose font-normal mb-5">
+          The Story Behind Makeup Studio
+        </h1>
+        <p class="text-sm sm:text-base text-[#5C454A] font-light max-w-2xl mx-auto leading-relaxed">
+          Where contemporary editorial skin artistry meets the timeless grace of Hyderabad’s royal and South Indian bridal traditions.
+        </p>
+      </div>
+
+      <div class="hairline-gold max-w-5xl mx-auto mb-20"></div>
+
+      <!-- 2.1 Editorial Split: Studio Story & Lead Artist Portrait -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+          <!-- Portrait Column -->
+          <div class="lg:col-span-5">
+            <div class="relative p-3 sm:p-4 rounded-3xl border border-champagne/70 bg-blush/15">
+              <div class="editorial-img-wrap rounded-2xl aspect-[4/5] overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=950&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/700x875/F4C2C2/9E5364?text=Meera+Rao+Founder';"
+                  alt="Meera Rao — Founder & Principal Bridal Makeup Artist at Makeup Studio"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="pt-4 pb-1 px-2 flex items-center justify-between">
+                <div>
+                  <p class="font-serif text-2xl text-rose">Meera Rao</p>
+                  <p class="text-[10px] tracking-[0.22em] uppercase text-[#7A6166]">
+                    Founder &amp; Principal Bridal Artist
+                  </p>
+                </div>
+                <span class="text-champagne font-serif italic text-lg">Est. 2018</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-[11px] tracking-[0.26em] uppercase text-champagne block">
+              A Calm Sanctuary for Your Most Cherished Morning
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal leading-tight">
+              Crafting Luminous, Skin-Like Elegance for the Hyderabadi Bride
+            </h2>
+
+            <p class="text-sm sm:text-base text-[#5C454A] font-light leading-[1.9]">
+              Founded in Hyderabad by principal artist Meera Rao after training in London and Mumbai, Makeup Studio was born from a simple conviction: bridal makeup should feel weightless, breathable, and deeply personal—never heavy or mask-like.
+            </p>
+
+            <p class="text-sm sm:text-base text-[#5C454A] font-light leading-[1.9]">
+              Hyderabad’s wedding tapestry is uniquely rich. Whether preparing a Telugu bride at dawn in handwoven Kanjeevaram silk and heirloom temple gold, or styling a regal Nizami bride draped in an antique Khada Dupatta and Basra pearls, our technique honors the nuance of natural undertones, warm lighting, and multi-hour celebrations.
+            </p>
+
+            <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-champagne/40">
+              <div>
+                <h3 class="font-serif text-2xl text-rose mb-1.5">South Indian Muhurtham</h3>
+                <p class="text-xs text-[#6B5358] font-light leading-relaxed">
+                  Luminous, sweat-resistant finishes tailored for sacred Vedic ceremonies, classical kohl eyes, and fresh jasmine hair artistry.
+                </p>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl text-rose mb-1.5">Nizam &amp; Modern Couture</h3>
+                <p class="text-xs text-[#6B5358] font-light leading-relaxed">
+                  Soft-focus editorial sculpting inspired by Deccani royal grace and contemporary candlelit receptions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 Hygiene Standards & Luxury International Product Lineup -->
+      <div class="bg-blush/20 border-y border-champagne/40 py-24">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-3">
+              Uncompromising Craft
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal">
+              Hygiene Rituals &amp; Luxury Kit
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <!-- Hygiene Standards Card -->
+            <div class="bg-cream rounded-2xl border border-champagne/60 p-8 sm:p-10 shadow-card">
+              <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-11 h-11 rounded-full border border-champagne flex items-center justify-center text-rose bg-blush/20">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-rose">Atelier Hygiene Standards</h3>
+              </div>
+
+              <ul class="space-y-4 text-xs sm:text-sm text-[#5C454A] font-light">
+                <li class="flex items-start gap-3">
+                  <span class="text-champagne mt-0.5">&#9670;</span>
+                  <span><strong class="font-medium text-rose">Dedicated Sanitized Brush Sets:</strong> Every bride receives a freshly sterilized, sealed set of natural and synthetic artisan brushes.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-champagne mt-0.5">&#9670;</span>
+                  <span><strong class="font-medium text-rose">Single-Use Disposables:</strong> Lip wands, mascara spools, beauty sponges, and stainless-steel mixing palettes are strictly single-use or hospital-grade disinfected.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-champagne mt-0.5">&#9670;</span>
+                  <span><strong class="font-medium text-rose">Sensitive Skin &amp; Prep Protocol:</strong> Dermatologist-approved hydrating skin prep tailored to dry, combination, or sensitive Indian skin types.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Luxury International Product Lineup Card -->
+            <div class="bg-cream rounded-2xl border border-champagne/60 p-8 sm:p-10 shadow-card">
+              <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-11 h-11 rounded-full border border-champagne flex items-center justify-center text-rose bg-blush/20">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-rose">Curated Luxury Vanity</h3>
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#5C454A] font-light leading-relaxed mb-6">
+                Our kit is thoughtfully curated with internationally acclaimed, flash-friendly formulations renowned for seamless skin fusion and all-day wear:
+              </p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+                <div class="py-3 px-2 rounded-xl border border-champagne/40 bg-blush/10 font-serif text-lg text-rose">
+                  Chanel Beauty
+                </div>
+                <div class="py-3 px-2 rounded-xl border border-champagne/40 bg-blush/10 font-serif text-lg text-rose">
+                  Dior Backstage
+                </div>
+                <div class="py-3 px-2 rounded-xl border border-champagne/40 bg-blush/10 font-serif text-lg text-rose">
+                  Charlotte Tilbury
+                </div>
+                <div class="py-3 px-2 rounded-xl border border-champagne/40 bg-blush/10 font-serif text-lg text-rose">
+                  Giorgio Armani
+                </div>
+                <div class="py-3 px-2 rounded-xl border border-champagne/40 bg-blush/10 font-serif text-lg text-rose">
+                  NARS Cosmetics
+                </div>
+                <div class="py-3 px-2 rounded-xl border border-champagne/40 bg-blush/10 font-serif text-lg text-rose">
+                  Pat McGrath Labs
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: SERVICES PAGE (NO PRICES, NO BOOKING WIDGETS)               -->
+    <!-- =================================================================== -->
+    <section id="page-services" class="page-view">
+
+      <!-- Page Header -->
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-14 text-center">
+        <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-3">
+          Bespoke Bridal Artistry
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl text-rose font-normal mb-5">
+          Our Bridal Services
+        </h1>
+        <p class="text-sm sm:text-base text-[#5C454A] font-light max-w-2xl mx-auto leading-relaxed">
+          Each bridal experience is individually tailored to your attire, heirloom jewelry, ceremony lighting, and personal aesthetic—performed either at our Jubilee Hills studio or on-location across Hyderabad.
+        </p>
+      </div>
+
+      <div class="hairline-gold max-w-5xl mx-auto mb-20"></div>
+
+      <!-- 4 Spacious Editorial Service Sections -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-24 space-y-24">
+
+        <!-- Service 1: Bridal Makeup (Muhurtham & Wedding) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-5">
+            <div class="editorial-img-wrap rounded-2xl border border-champagne/60 aspect-[4/5] bg-blush/15 shadow-card">
+              <img
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=950&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/700x875/F4C2C2/9E5364?text=Muhurtham+Bridal';"
+                alt="Bridal Makeup for Muhurtham & Wedding"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-[11px] tracking-[0.26em] uppercase text-champagne block">
+              Service I • The Wedding Day
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal">
+              Bridal Makeup (Muhurtham &amp; Wedding)
+            </h2>
+            <p class="text-sm sm:text-base text-[#5C454A] font-light leading-[1.85]">
+              Designed for the emotional and spiritual heart of your wedding. Whether an early-morning Telugu Muhurtham or an afternoon Nikaah, we create a serene, luminous complexion that withstands sacred fire warmth, joyful tears, and high-definition photography while looking effortlessly natural in person.
+            </p>
+
+            <div class="pt-4 border-t border-champagne/40">
+              <h3 class="text-xs tracking-[0.22em] uppercase text-rose font-medium mb-4">
+                What Is Included
+              </h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm text-[#5C454A] font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Pre-bridal skin &amp; undertone consultation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Luxury hydrating lymphatic skin preparation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Bespoke HD / Air-light luminous complexion</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Individual silk lash customization</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Bridal hair styling &amp; fresh floral placement</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Kanjeevaram saree &amp; veil / dupatta draping</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="hairline-gold"></div>
+
+        <!-- Service 2: Engagement & Reception Glam -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-7 order-2 lg:order-1 space-y-5">
+            <span class="text-[11px] tracking-[0.26em] uppercase text-champagne block">
+              Service II • Evening Soirée
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal">
+              Engagement &amp; Reception Glam
+            </h2>
+            <p class="text-sm sm:text-base text-[#5C454A] font-light leading-[1.85]">
+              A refined balance of soft-focus glamour and modern editorial poise. Ideal for pastel engagements, cocktail evenings, and grand Hyderabadi receptions—harmonizing champagne shimmer, velvety rose lips, and dimensional contouring with couture lehengas, gowns, or heirloom Nizami ensembles.
+            </p>
+
+            <div class="pt-4 border-t border-champagne/40">
+              <h3 class="text-xs tracking-[0.22em] uppercase text-rose font-medium mb-4">
+                What Is Included
+              </h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm text-[#5C454A] font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Illuminating glass-skin prep &amp; priming</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Soft-glam smoked kohl or champagne eye artistry</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Sculpted hair waves, chignon, or Hollywood curls</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Collarbone &amp; shoulder subtle body glow</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Lehenga / Khada Dupatta silhouette pinning</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Curated bridal touch-up pouch for the evening</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 order-1 lg:order-2">
+            <div class="editorial-img-wrap rounded-2xl border border-champagne/60 aspect-[4/5] bg-blush/15 shadow-card">
+              <img
+                src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=950&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/700x875/F4C2C2/9E5364?text=Reception+Glam';"
+                alt="Engagement & Reception Glam"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="hairline-gold"></div>
+
+        <!-- Service 3: Pre-Wedding & Sangeet Styling -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-5">
+            <div class="editorial-img-wrap rounded-2xl border border-champagne/60 aspect-[4/5] bg-blush/15 shadow-card">
+              <img
+                src="https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?auto=format&fit=crop&w=950&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/700x875/F4C2C2/9E5364?text=Sangeet+Styling';"
+                alt="Pre-Wedding & Sangeet Styling"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-[11px] tracking-[0.26em] uppercase text-champagne block">
+              Service III • Festivities &amp; Portraits
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal">
+              Pre-Wedding &amp; Sangeet Styling
+            </h2>
+            <p class="text-sm sm:text-base text-[#5C454A] font-light leading-[1.85]">
+              Fresh, sunlit, and spirited beauty tailored for your Pelli Kuthuru, Haldi, Mehendi, Sangeet night, or editorial pre-wedding portrait shoot. We craft expressive, movement-friendly hairstyles and dewy, sun-kissed finishes that let you dance and celebrate uninhibitedly.
+            </p>
+
+            <div class="pt-4 border-t border-champagne/40">
+              <h3 class="text-xs tracking-[0.22em] uppercase text-rose font-medium mb-4">
+                What Is Included
+              </h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm text-[#5C454A] font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Dewy, sunlit skin finish with warm blush tones</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Textured fishtail braids, half-up curls, or sleek buns</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Floral jewelry &amp; maang tikka secure placement</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Dance-proof setting &amp; humidity protection</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="hairline-gold"></div>
+
+        <!-- Service 4: Draping & Hair Artistry -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-7 order-2 lg:order-1 space-y-5">
+            <span class="text-[11px] tracking-[0.26em] uppercase text-champagne block">
+              Service IV • Heritage Silhouette &amp; Coiffure
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-rose font-normal">
+              Draping &amp; Hair Artistry
+            </h2>
+            <p class="text-sm sm:text-base text-[#5C454A] font-light leading-[1.85]">
+              The architecture of a bridal silhouette lies in immaculate pleating and sculptural hair design. Our senior specialists are trained in traditional South Indian silk saree pleating, authentic Hyderabadi Khada Dupatta layering, double-dupatta couture styling, and intricate bridal Jadai floral weaving.
+            </p>
+
+            <div class="pt-4 border-t border-champagne/40">
+              <h3 class="text-xs tracking-[0.22em] uppercase text-rose font-medium mb-4">
+                What Is Included
+              </h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm text-[#5C454A] font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Precision Kanjeevaram &amp; Banarasi silk draping</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Authentic Hyderabadi Khada Dupatta &amp; Jhoomar setting</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Traditional South Indian Poola Jadai &amp; bun artistry</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-champagne">&#9670;</span>
+                  <span>Heirloom temple jewelry &amp; head-veil anchoring</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 order-1 lg:order-2">
+            <div class="editorial-img-wrap rounded-2xl border border-champagne/60 aspect-[4/5] bg-blush/15 shadow-card">
+              <img
+                src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=950&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/700x875/F4C2C2/9E5364?text=Draping+Hair+Artistry';"
+                alt="Traditional Bridal Draping & Hair Artistry"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Gentle Editorial Inquiry Banner (No Form, Just Direct Studio Invitation) -->
+        <div class="rounded-3xl border border-champagne bg-blush/20 p-10 sm:p-14 text-center">
+          <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-3">
+            Private Studio Consultations
+          </span>
+          <h3 class="font-serif text-3xl sm:text-4xl text-rose font-normal mb-4">
+            Planning Your Wedding Celebrations in Hyderabad?
+          </h3>
+          <p class="text-xs sm:text-sm text-[#5C454A] font-light max-w-xl mx-auto leading-relaxed mb-8">
+            We welcome brides and families for private consultations at our Jubilee Hills studio to discuss your wedding wardrobe, skin goals, and ceremony timeline.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a
+              href="https://wa.me/910000000000?text=Hello%20Makeup%20Studio%2C%20I%20would%20like%20to%20inquire%20about%20your%20bridal%20services."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-8 py-3.5 rounded-full bg-rose text-cream text-xs tracking-[0.22em] uppercase hover:bg-roseDark transition-colors"
+            >
+              Connect on WhatsApp
+            </a>
+            <button
+              onclick="navigateTo('contact')"
+              class="px-8 py-3.5 rounded-full border border-champagne bg-cream text-rose text-xs tracking-[0.22em] uppercase hover:bg-blush/30 transition-colors"
+            >
+              Visit Studio Information
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: PORTFOLIO / GALLERY PAGE (FILTERABLE MASONRY + LIGHTBOX)    -->
+    <!-- =================================================================== -->
+    <section id="page-portfolio" class="page-view">
+
+      <!-- Page Header -->
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-12 text-center">
+        <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-3">
+          Visual Chronicles
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl text-rose font-normal mb-5">
+          Bridal Portfolio
+        </h1>
+        <p class="text-sm sm:text-base text-[#5C454A] font-light max-w-2xl mx-auto leading-relaxed">
+          A curated anthology of real brides styled at Makeup Studio—celebrating luminous skin, heritage textiles, and timeless elegance across Hyderabad’s most iconic venues.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mb-14">
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4" role="tablist" aria-label="Portfolio Categories">
+          <button
+            onclick="filterPortfolio('all')"
+            data-filter="all"
+            class="filter-btn active px-6 py-2.5 rounded-full border border-champagne bg-rose text-cream text-[11px] tracking-[0.22em] uppercase transition-all"
+          >
+            All Looks
+          </button>
+          <button
+            onclick="filterPortfolio('traditional')"
+            data-filter="traditional"
+            class="filter-btn px-6 py-2.5 rounded-full border border-champagne/70 bg-cream text-rose text-[11px] tracking-[0.22em] uppercase hover:bg-blush/25 transition-all"
+          >
+            Traditional Bridal
+          </button>
+          <button
+            onclick="filterPortfolio('reception')"
+            data-filter="reception"
+            class="filter-btn px-6 py-2.5 rounded-full border border-champagne/70 bg-cream text-rose text-[11px] tracking-[0.22em] uppercase hover:bg-blush/25 transition-all"
+          >
+            Reception &amp; Evening Glam
+          </button>
+          <button
+            onclick="filterPortfolio('engagement')"
+            data-filter="engagement"
+            class="filter-btn px-6 py-2.5 rounded-full border border-champagne/70 bg-cream text-rose text-[11px] tracking-[0.22em] uppercase hover:bg-blush/25 transition-all"
+          >
+            Engagement Looks
+          </button>
+        </div>
+      </div>
+
+      <!-- Filterable Masonry Grid -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-24">
+        <div id="portfolioMasonry" class="masonry-grid">
+          <!-- Populated dynamically via JavaScript for seamless filtering & Lightbox indexing -->
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: CONTACT PAGE (JUBILEE HILLS STUDIO, MAP, WHATSAPP, IG)     -->
+    <!-- =================================================================== -->
+    <section id="page-contact" class="page-view">
+
+      <!-- Page Header -->
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-14 text-center">
+        <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-3">
+          Hyderabad Atelier
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl text-rose font-normal mb-5">
+          Visit &amp; Connect
+        </h1>
+        <p class="text-sm sm:text-base text-[#5C454A] font-light max-w-2xl mx-auto leading-relaxed">
+          We invite you to reach out directly via WhatsApp, telephone, or email to connect with our bridal concierge regarding your upcoming celebrations.
+        </p>
+      </div>
+
+      <div class="hairline-gold max-w-5xl mx-auto mb-20"></div>
+
+      <!-- Studio Information + Minimalist Map -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+
+          <!-- Left: Studio Details & Direct Concierge Links -->
+          <div class="lg:col-span-5 bg-cream rounded-3xl border border-champagne/70 p-8 sm:p-10 shadow-card flex flex-col justify-between space-y-8">
+            <div class="space-y-7">
+              <div>
+                <span class="text-[10px] tracking-[0.26em] uppercase text-champagne block mb-2">
+                  Studio Address (Example)
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl text-rose mb-2">
+                  Makeup Studio
+                </h2>
+                <p class="text-xs sm:text-sm text-[#5C454A] font-light leading-relaxed">
+                  Example Studio Address, Suite 200,<br />
+                  Road No. 36, Jubilee Hills,<br />
+                  Hyderabad, Telangana 500033, India
+                </p>
+              </div>
+
+              <div class="hairline-gold"></div>
+
+              <!-- Direct Phone & Email -->
+              <div class="space-y-4">
+                <div>
+                  <span class="text-[10px] tracking-[0.25em] uppercase text-champagne block mb-1">
+                    Example Telephone
+                  </span>
+                  <a
+                    href="tel:+910000000000"
+                    class="font-serif text-2xl text-rose hover:text-roseDark transition-colors"
+                  >
+                    +91 00000 00000
+                  </a>
+                </div>
+
+                <div>
+                  <span class="text-[10px] tracking-[0.25em] uppercase text-champagne block mb-1">
+                    Example Concierge Email
+                  </span>
+                  <a
+                    href="mailto:example@makeupstudio.in"
+                    class="text-sm text-rose underline decoration-champagne underline-offset-4 hover:text-roseDark transition-colors"
+                  >
+                    example@makeupstudio.in
+                  </a>
+                </div>
+              </div>
+
+              <div class="hairline-gold"></div>
+
+              <!-- Studio Hours -->
+              <div>
+                <span class="text-[10px] tracking-[0.25em] uppercase text-champagne block mb-2">
+                  Example Atelier Hours
+                </span>
+                <ul class="text-xs sm:text-sm text-[#5C454A] font-light space-y-1.5">
+                  <li class="flex justify-between">
+                    <span>Tuesday – Sunday</span>
+                    <span class="text-rose font-normal">10:30 AM – 7:30 PM</span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span>Monday</span>
+                    <span class="italic text-[#7A6166]">Private Bridal Trials Only</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Prominent Clickable WhatsApp Inquiry Button -->
+            <div class="pt-2">
+              <a
+                href="https://wa.me/910000000000?text=Hello%20Makeup%20Studio%2C%20I%20would%20love%20to%20inquire%20about%20bridal%20makeup%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-rose text-cream text-xs tracking-[0.22em] uppercase hover:bg-roseDark transition-all duration-300 shadow-card"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+                </svg>
+                <span>Inquire via WhatsApp (Example)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Embedded Minimalist Map of Jubilee Hills, Hyderabad -->
+          <div class="lg:col-span-7">
+            <div class="h-full min-h-[380px] rounded-3xl border border-champagne/70 bg-blush/15 p-3 shadow-card flex flex-col">
+              <div class="relative flex-1 rounded-2xl overflow-hidden border border-champagne/40">
+                <iframe
+                  title="Makeup Studio Example Location — Road No. 36, Jubilee Hills, Hyderabad"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=78.3980%2C17.4230%2C78.4190%2C17.4375&amp;layer=mapnik&amp;marker=17.4302%2C78.4085"
+                  class="w-full h-full min-h-[360px] editorial-map border-0"
+                  loading="lazy"
+                ></iframe>
+                <!-- Floating Minimalist Pin Badge -->
+                <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-cream/95 backdrop-blur-md border border-champagne px-5 py-3 rounded-2xl shadow-soft">
+                  <p class="font-serif text-lg text-rose leading-tight">Example Location • Road No. 36</p>
+                  <p class="text-[10px] tracking-[0.2em] uppercase text-[#7A6166] mt-0.5">
+                    Jubilee Hills, Hyderabad • Placeholder Map
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Curated 4-Tile Instagram Feed Preview -->
+        <div class="mt-24 pt-16 border-t border-champagne/40">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+              <span class="text-[11px] tracking-[0.28em] uppercase text-champagne block mb-2">
+                @makeupstudio.example
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl text-rose font-normal">
+                Journal &amp; Instagram Moments
+              </h2>
+            </div>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="self-start sm:self-auto inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-rose border-b border-champagne pb-1 hover:text-roseDark transition-colors"
+            >
+              <span>Follow @makeupstudio.example</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group editorial-img-wrap relative rounded-2xl aspect-square border border-champagne/60 bg-blush/20"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600/F4C2C2/9E5364?text=@makeupstudio.example';"
+                alt="Instagram Bridal Portrait 1"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-rose/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="text-cream text-[10px] tracking-[0.22em] uppercase border border-cream/80 px-4 py-1.5 rounded-full">
+                  View Post
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group editorial-img-wrap relative rounded-2xl aspect-square border border-champagne/60 bg-blush/20"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600/F4C2C2/9E5364?text=@makeupstudio.example';"
+                alt="Instagram Bridal Portrait 2"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-rose/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="text-cream text-[10px] tracking-[0.22em] uppercase border border-cream/80 px-4 py-1.5 rounded-full">
+                  View Post
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group editorial-img-wrap relative rounded-2xl aspect-square border border-champagne/60 bg-blush/20"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600/F4C2C2/9E5364?text=@makeupstudio.example';"
+                alt="Instagram Bridal Portrait 3"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-rose/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="text-cream text-[10px] tracking-[0.22em] uppercase border border-cream/80 px-4 py-1.5 rounded-full">
+                  View Post
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group editorial-img-wrap relative rounded-2xl aspect-square border border-champagne/60 bg-blush/20"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600/F4C2C2/9E5364?text=@makeupstudio.example';"
+                alt="Instagram Bridal Portrait 4"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-rose/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="text-cream text-[10px] tracking-[0.22em] uppercase border border-cream/80 px-4 py-1.5 rounded-full">
+                  View Post
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ===================================================================== -->
+  <!-- UNDERSTATED LUXURY FOOTER                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-blush/20 border-t border-champagne/50 text-[#5C454A]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+
+        <!-- Brand -->
+        <div>
+          <span class="font-serif text-2xl tracking-[0.16em] text-rose uppercase block">
+            Makeup Studio
+          </span>
+          <span class="text-[10px] tracking-[0.26em] uppercase text-[#7A6166] block mt-1 mb-4">
+            Bridal Atelier • Hyderabad
+          </span>
+          <p class="text-xs font-light leading-relaxed max-w-xs">
+            Timeless, luminous bridal makeup and heritage hair styling nestled in Jubilee Hills, Hyderabad.
+          </p>
+        </div>
+
+        <!-- Quick Page Links -->
+        <div>
+          <span class="text-[10px] tracking-[0.25em] uppercase text-champagne block mb-4">
+            Navigation
+          </span>
+          <ul class="space-y-2.5 text-xs tracking-[0.15em] uppercase">
+            <li><button onclick="navigateTo('home')" class="hover:text-rose transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-rose transition-colors">About Us</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-rose transition-colors">Services</button></li>
+            <li><button onclick="navigateTo('portfolio')" class="hover:text-rose transition-colors">Portfolio</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-rose transition-colors">Contact</button></li>
+          </ul>
+        </div>
+
+        <!-- Atelier Address & Socials -->
+        <div>
+          <span class="text-[10px] tracking-[0.25em] uppercase text-champagne block mb-4">
+            Example Atelier Address
+          </span>
+          <p class="text-xs font-light leading-relaxed mb-4">
+            Example Studio Address, Road No. 36,<br />
+            Jubilee Hills, Hyderabad 500033
+          </p>
+          <div class="flex items-center gap-4 text-xs tracking-[0.18em] uppercase text-rose">
+            <a
+              href="https://wa.me/910000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-b border-champagne pb-0.5 hover:text-roseDark transition-colors"
+            >
+              WhatsApp
+            </a>
+            <span class="text-champagne">•</span>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-b border-champagne pb-0.5 hover:text-roseDark transition-colors"
+            >
+              Instagram
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hairline-gold my-10"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#7A6166] font-light gap-3">
+        <p>&copy; 2026 Makeup Studio. All rights reserved.</p>
+        <p class="font-serif italic text-sm text-rose">Crafted with quiet luxury in the City of Pearls</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===================================================================== -->
+  <!-- PORTFOLIO LIGHTBOX MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden bg-[#2A1D20]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="relative max-w-5xl w-full bg-cream rounded-3xl border border-champagne overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Close Button -->
+      <button
+        onclick="closeLightbox()"
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-cream/90 border border-champagne text-rose flex items-center justify-center hover:bg-rose hover:text-cream transition-colors"
+        aria-label="Close Lightbox"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Image Container -->
+      <div class="lg:col-span-7 bg-blush/20 relative flex items-center justify-center max-h-[60vh] lg:max-h-[82vh] overflow-hidden">
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Bridal Transformation Preview"
+          class="w-full h-full object-cover"
+        />
+
+        <!-- Prev / Next Controls -->
+        <button
+          onclick="stepLightbox(-1)"
+          class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream/90 border border-champagne text-rose flex items-center justify-center hover:bg-rose hover:text-cream transition-colors"
+          aria-label="Previous Bridal Look"
+        >
+          &larr;
+        </button>
+        <button
+          onclick="stepLightbox(1)"
+          class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream/90 border border-champagne text-rose flex items-center justify-center hover:bg-rose hover:text-cream transition-colors"
+          aria-label="Next Bridal Look"
+        >
+          &rarr;
+        </button>
+      </div>
+
+      <!-- Editorial Look Notes -->
+      <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between">
+        <div>
+          <span id="lightboxCategory" class="text-[10px] tracking-[0.26em] uppercase text-champagne block mb-2">
+            Traditional Bridal
+          </span>
+          <h3 id="lightboxTitle" class="font-serif text-3xl sm:text-4xl text-rose font-normal mb-3">
+            Ananya — Falaknuma Muhurtham
+          </h3>
+          <p id="lightboxVenue" class="text-xs tracking-[0.18em] uppercase text-[#7A6166] mb-6">
+            Taj Falaknuma Palace, Hyderabad
+          </p>
+
+          <div class="hairline-gold mb-6"></div>
+
+          <p id="lightboxDescription" class="text-xs sm:text-sm text-[#5C454A] font-light leading-relaxed mb-6">
+            Luminous golden-hour skin finish with softly smoked kohl eyes, rosewood lip stain, and a classic South Indian jasmine bun.
+          </p>
+
+          <div class="space-y-2 text-xs text-[#5C454A] font-light">
+            <p><strong class="font-medium text-rose">Skin &amp; Finish:</strong> <span id="lightboxSkin">Giorgio Armani Luminous Silk &amp; Charlotte Tilbury Glow</span></p>
+            <p><strong class="font-medium text-rose">Hair &amp; Draping:</strong> <span id="lightboxHair">Kanjeevaram Pleating &amp; Fresh Mullai Jadai</span></p>
+          </div>
+        </div>
+
+        <div class="pt-8 mt-6 border-t border-champagne/40 flex items-center justify-between">
+          <span id="lightboxCounter" class="text-[11px] tracking-[0.2em] uppercase text-[#7A6166]">
+            01 / 08
+          </span>
+          <a
+            href="https://wa.me/910000000000?text=Hello%20Makeup%20Studio%2C%20I%20loved%20a%20bridal%20look%20from%20your%20portfolio%20and%20would%20like%20to%20inquire."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] tracking-[0.2em] uppercase text-rose border-b border-champagne pb-0.5 hover:text-roseDark transition-colors"
+          >
+            Inquire About This Look &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: MULTI-PAGE NAVIGATION, PORTFOLIO FILTERING & LIGHTBOX     -->
+  <!-- ===================================================================== -->
+  <script>
+    // Curated Bridal Portfolio Data
+    const portfolioItems = [
+      {
+        id: 0,
+        title: 'Ananya — Falaknuma Muhurtham',
+        category: 'traditional',
+        categoryLabel: 'Traditional Bridal',
+        venue: 'Taj Falaknuma Palace, Hyderabad',
+        aspectClass: 'aspect-[3/4]',
+        image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1100&q=85',
+        description:
+          'A timeless dawn Muhurtham look celebrating warm golden undertones, diffused kohl-rimmed eyes, a muted terracotta-rose lip, and heirloom temple gold jewelry.',
+        skin: 'Luminous Silk Veil & Soft Champagne Highlight',
+        hair: 'Classical South Indian Chignon with Fresh Jasmine',
+      },
+      {
+        id: 1,
+        title: 'Zoya — Nizami Royal Reception',
+        category: 'reception',
+        categoryLabel: 'Reception & Evening Glam',
+        venue: 'Chowmahalla Palace Soirée',
+        aspectClass: 'aspect-[4/5]',
+        image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1100&q=85',
+        description:
+          'Inspired by Deccani royal heritage—featuring velvet-matte sculpted skin, bronze-plum eye shimmer, and an antique gold tissue Khada Dupatta draped with precision.',
+        skin: 'Soft-Focus Velvet Complexion & Rosewater Mist',
+        hair: 'Center-Parted Sleek Low Bun with Jhoomar Setting',
+      },
+      {
+        id: 2,
+        title: 'Kavya — Pelli Kuthuru & Wedding',
+        category: 'traditional',
+        categoryLabel: 'Traditional Bridal',
+        venue: 'Jubilee Hills, Hyderabad',
+        aspectClass: 'aspect-[3/4]',
+        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1100&q=85',
+        description:
+          'Radiant, moisture-rich skin paired with handwoven crimson and gold Kanjeevaram silk, delicate gold-leaf eyeliner, and traditional Poola Jadai floral artistry.',
+        skin: 'Dewy Glass-Skin Prep & Breathable HD Foundation',
+        hair: 'Traditional Braided Poola Jadai & Temple Hairpins',
+      },
+      {
+        id: 3,
+        title: 'Rhea — Rose Quartz Engagement',
+        category: 'engagement',
+        categoryLabel: 'Engagement Looks',
+        venue: 'Banjara Hills, Hyderabad',
+        aspectClass: 'aspect-[4/5]',
+        image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1100&q=85',
+        description:
+          'Monochromatic blush-rose editorial makeup designed for a pastel embroidered lehenga—highlighting fluttery individual lashes and a petal-soft satin lip.',
+        skin: 'Petal-Dew Finish & Liquid Blush Layering',
+        hair: 'Soft Romantic Hollywood Waves with Baby’s Breath',
+      },
+      {
+        id: 4,
+        title: 'Meghana — Candlelit Reception',
+        category: 'reception',
+        categoryLabel: 'Reception & Evening Glam',
+        venue: 'Gachibowli Estate, Hyderabad',
+        aspectClass: 'aspect-[3/4]',
+        image: 'https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?auto=format&fit=crop&w=1100&q=85',
+        description:
+          'Modern evening elegance with champagne pearl lids, softly feathered brows, and effortless couture dupatta styling created for candlelit portraits.',
+        skin: 'Satin-Glow Sculpt & Collarbone Luminizer',
+        hair: 'Textured Couture Chignon with Loose Tendrils',
+      },
+      {
+        id: 5,
+        title: 'Nandini — Temple Gold Muhurtham',
+        category: 'traditional',
+        categoryLabel: 'Traditional Bridal',
+        venue: 'Secunderabad Heritage Club',
+        aspectClass: 'aspect-[4/5]',
+        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1050&q=85',
+        description:
+          'Clean, regal symmetry honoring classic Telugu bridal aesthetics—warm honey-bronze lids, defined watermark kohl, and crisp Kanjeevaram pleating.',
+        skin: 'Humidity-Shielded Natural Skin Finish',
+        hair: 'Classic Veni Floral Bun & Gold Oddiyanam Drape',
+      },
+      {
+        id: 6,
+        title: 'Tara — Sunlit Sangeet & Engagement',
+        category: 'engagement',
+        categoryLabel: 'Engagement Looks',
+        venue: 'Gandipet Lakefront Villa',
+        aspectClass: 'aspect-[3/4]',
+        image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1050&q=85',
+        description:
+          'Sun-kissed warmth with peachy-gold shimmer, brushed-up natural brows, and a weightless, dance-friendly half-up floral hairstyle.',
+        skin: 'Sheer Sunlit Tint & Cream Bronzer',
+        hair: 'Half-Up Cascading Curls with Fresh Rosebuds',
+      },
+      {
+        id: 7,
+        title: 'Sana — Pearl & Ivory Walima',
+        category: 'reception',
+        categoryLabel: 'Reception & Evening Glam',
+        venue: 'Golconda Pavilion, Hyderabad',
+        aspectClass: 'aspect-[4/5]',
+        image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1050&q=85',
+        description:
+          'Ethereal ivory and champagne palette accented with Hyderabadi Basra pearls, soft taupe-rose eye definition, and a delicate net veil.',
+        skin: 'Porcelain-Luminous Airbrush Veil',
+        hair: 'Sculpted Low Knot & Veil Anchoring',
+      },
+    ];
+
+    let currentFilter = 'all';
+    let currentFilteredList = [...portfolioItems];
+    let activeLightboxIndex = 0;
+
+    // -----------------------------------------------------------------------
+    // 1. Multi-Page Navigation Controller
+    // -----------------------------------------------------------------------
+    function navigateTo(pageId) {
+      const pages = document.querySelectorAll('.page-view');
+      const targetPage = document.getElementById(`page-${pageId}`);
+      if (!targetPage) return;
+
+      // Update page visibility with smooth fade
+      pages.forEach((page) => {
+        page.classList.remove('active', 'visible');
+      });
+
+      targetPage.classList.add('active');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          targetPage.classList.add('visible');
+        });
+      });
+
+      // Update active state on all desktop & mobile nav buttons
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        if (btn.getAttribute('data-nav') === pageId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Scroll smoothly to top of viewport
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. Mobile Navigation Toggle
+    // -----------------------------------------------------------------------
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+
+      const shouldOpen =
+        typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+
+      if (shouldOpen) {
+        menu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Portfolio Masonry Render & Filtering
+    // -----------------------------------------------------------------------
+    function renderPortfolio(filter = 'all') {
+      currentFilter = filter;
+      const grid = document.getElementById('portfolioMasonry');
+      if (!grid) return;
+
+      currentFilteredList =
+        filter === 'all'
+          ? [...portfolioItems]
+          : portfolioItems.filter((item) => item.category === filter);
+
+      grid.innerHTML = currentFilteredList
+        .map(
+          (item, index) => `
+          <article
+            onclick="openLightbox(${index})"
+            class="masonry-item group cursor-pointer bg-cream rounded-2xl border border-champagne/60 p-4 shadow-card hover:bg-blush/15 transition-all duration-500"
+          >
+            <div class="editorial-img-wrap rounded-xl ${item.aspectClass} bg-blush/20 border border-champagne/30 relative mb-4">
+              <img
+                src="${item.image}"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4C2C2/9E5364?text=Makeup+Studio+Look';"
+                alt="${item.title}"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-[#2A1D20]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-5 py-2 rounded-full bg-cream/95 text-rose text-[10px] tracking-[0.22em] uppercase border border-champagne">
+                  View Look
+                </span>
+              </div>
+            </div>
+            <div class="px-1 pb-1">
+              <span class="text-[10px] tracking-[0.24em] uppercase text-champagne block mb-1">
+                ${item.categoryLabel}
+              </span>
+              <h3 class="font-serif text-2xl text-rose group-hover:text-roseDark transition-colors">
+                ${item.title}
+              </h3>
+              <p class="text-[11px] tracking-[0.15em] uppercase text-[#7A6166] mt-0.5">
+                ${item.venue}
+              </p>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function filterPortfolio(category) {
+      // Update active filter pill styling
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-filter') === category;
+        if (isMatch) {
+          btn.classList.add('active', 'bg-rose', 'text-cream', 'border-champagne');
+          btn.classList.remove('bg-cream', 'text-rose', 'border-champagne/70');
+        } else {
+          btn.classList.remove('active', 'bg-rose', 'text-cream', 'border-champagne');
+          btn.classList.add('bg-cream', 'text-rose', 'border-champagne/70');
+        }
+      });
+
+      renderPortfolio(category);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. Interactive Lightbox Modal
+    // -----------------------------------------------------------------------
+    function openLightbox(filteredIndex) {
+      activeLightboxIndex = filteredIndex;
+      updateLightboxContent();
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLightboxById(itemId) {
+      // Reset to all items so homepage featured links always open smoothly
+      filterPortfolio('all');
+      const idx = currentFilteredList.findIndex((item) => item.id === itemId);
+      openLightbox(idx >= 0 ? idx : 0);
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(direction) {
+      const total = currentFilteredList.length;
+      if (!total) return;
+      activeLightboxIndex = (activeLightboxIndex + direction + total) % total;
+      updateLightboxContent();
+    }
+
+    function updateLightboxContent() {
+      const item = currentFilteredList[activeLightboxIndex];
+      if (!item) return;
+
+      const imgEl = document.getElementById('lightboxImg');
+      imgEl.src = item.image;
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = 'https://placehold.co/800x1000/F4C2C2/9E5364?text=Makeup+Studio+Atelier';
+      };
+
+      document.getElementById('lightboxCategory').textContent = item.categoryLabel;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxVenue').textContent = item.venue;
+      document.getElementById('lightboxDescription').textContent = item.description;
+      document.getElementById('lightboxSkin').textContent = item.skin;
+      document.getElementById('lightboxHair').textContent = item.hair;
+
+      const currentNum = String(activeLightboxIndex + 1).padStart(2, '0');
+      const totalNum = String(currentFilteredList.length).padStart(2, '0');
+      document.getElementById('lightboxCounter').textContent = `${currentNum} / ${totalNum}`;
+    }
+
+    // Keyboard support for Lightbox (Esc, Left, Right)
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightboxModal');
+      if (modal.classList.contains('hidden')) return;
+
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    // Close lightbox when clicking backdrop outside card
+    document.getElementById('lightboxModal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxModal') {
+        closeLightbox();
+      }
+    });
+
+    // Initialize Portfolio Grid on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPortfolio('all');
+    });
+  </script>
+</body>
+</html>
